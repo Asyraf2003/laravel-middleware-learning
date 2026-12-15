@@ -1,21 +1,22 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "asyraf2003/laravel-middleware-learning",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "API-first multi-role access control with portable policies and Laravel adapters.",
     "keywords": [
-        "laravel",
-        "framework"
+        "rbac",
+        "middleware",
+        "hexagonal"
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "laravel/sanctum": "^4.5"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
-        "laravel/breeze": "^2.3",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.41",
@@ -57,10 +58,10 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+            "@php artisan serve"
         ],
         "test": [
-            "@php artisan config:clear --ansi",
+            "@php scripts/check-boundaries.php",
             "@php artisan test"
         ]
     },

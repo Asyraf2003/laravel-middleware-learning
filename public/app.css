@@ -1,0 +1,39 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f5f7fa; color: #1b2536; overflow-wrap: anywhere }
+main, nav { max-width: 52rem; margin: auto; padding: 1rem 1.25rem }
+nav, .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center }
+nav { border-bottom: 1px solid #d8dfe9 }
+.brand { color: #182845; font-size: 1.2rem; font-weight: 750; text-decoration: none; margin-right: auto }
+.guest { max-width: 28rem; padding-top: 8vh }
+.guest .row { justify-content: space-between }
+section, details { border: 1px solid #d8dfe9; border-radius: 10px; background: white; padding: 1.1rem; margin: 1rem 0 }
+h1 { font-size: 1.6rem; letter-spacing: -.03em; margin: 0 0 1rem }
+h2 { font-size: 1.18rem; margin: 0 }
+h3, legend { font-size: .95rem; margin: 1rem 0 .35rem; font-weight: 650 }
+p { margin: .35rem 0; color: #4c5c71 }
+code { display: inline-block; color: #1c4475; background: #e9f1ff; border-radius: 4px; padding: .12rem .36rem; margin: .12rem 0; font-size: .9rem }
+summary { cursor: pointer; font-weight: 600 }
+form { display: grid; gap: 1rem; align-items: start }
+details form { margin: 1rem 0 .25rem }
+label { display: block; font-size: .95rem; font-weight: 500 }
+fieldset { min-width: 0; border: 0; padding: 0 }
+fieldset label { padding: .25rem 0 }
+input, button, .button { font: inherit; border-radius: 6px; padding: .55rem .8rem; max-width: 100% }
+input:not([type=checkbox]) { display: block; background: white; border: 1px solid #9eafc3; width: 100%; margin-top: .25rem }
+.row input[type=search] { width: min(100%, 20rem); margin: 0 }
+input[type=checkbox] { accent-color: #174cb7; width: 1.05rem; height: 1.05rem; vertical-align: middle }
+button, .button { cursor: pointer; background: #174cb7; color: white; text-decoration: none; border: 0; justify-self: start; font-weight: 600 }
+.guest button { width: 100% }
+.secondary { color: #213958; background: #e4ebf5 }
+.danger { background: #a8252c }
+button:hover, .button:hover { filter: brightness(.92) }
+a { color: #174cb7; text-underline-offset: .18em }
+:focus-visible { outline: 3px solid #578be4; outline-offset: 3px }
+[role=alert], .text-red-600 { color: #a8252c }
+[role=status], .text-green-600 { color: #116044 }
+@media (max-width: 34rem) {
+    nav { gap: .7rem; font-size: .9rem }
+    nav .brand { width: 100% }
+    nav form { margin-left: auto }
+    main { padding: 1rem }
+}

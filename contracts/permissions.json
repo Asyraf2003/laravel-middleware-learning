@@ -1,0 +1,8 @@
+{
+    "access.manage": "Kelola role, izin dan penugasan akun",
+    "users.read": "Lihat daftar akun",
+    "users.update": "Ubah akun",
+    "users.delete": "Hapus akun",
+    "reports.read": "Baca laporan contoh",
+    "reports.export": "Unduh laporan contoh"
+}
