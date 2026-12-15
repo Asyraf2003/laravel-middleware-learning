@@ -1,0 +1,13 @@
+[
+    {"roles":[],"required":["reports.read"],"allow":false},
+    {"roles":["user"],"required":["users.read"],"allow":false},
+    {"roles":["role-1"],"required":["reports.read"],"allow":true},
+    {"roles":["role-1"],"required":["reports.export"],"allow":false},
+    {"roles":["role-2"],"required":["reports.export"],"allow":true},
+    {"roles":["role-2"],"required":["reports.read","reports.export"],"allow":false},
+    {"roles":["role-1","role-2"],"required":["reports.read","reports.export"],"allow":true},
+    {"roles":["admin"],"required":["access.manage"],"allow":true},
+    {"roles":["admin"],"required":["unknown"],"allow":false},
+    {"roles":["admin"],"required":[],"allow":false},
+    {"roles":["admin"],"required":[""],"allow":false}
+]

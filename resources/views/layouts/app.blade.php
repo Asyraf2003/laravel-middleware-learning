@@ -1,36 +1,23 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Laravel') }}</title>
-
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
-
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
-
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $header ?? 'Dashboard' }} · {{ config('app.name') }}</title>
+    <link rel="stylesheet" href="{{ asset('app.css') }}">
+</head>
+<body>
+<nav aria-label="Menu utama">
+    <a class="brand" href="{{ route('dashboard') }}">{{ config('app.name') }}</a>
+    <a href="{{ route('dashboard') }}">Dashboard</a>
+    <a href="{{ route('profile.edit') }}">Profil</a>
+    <form method="post" action="{{ route('logout') }}">@csrf<button class="secondary">Keluar</button></form>
+</nav>
+<main>
+    <h1>{{ $header ?? 'Dashboard' }}</h1>
+    @if(session('status'))<p role="status">{{ session('status') }}</p>@endif
+    @if($errors->any())<div role="alert">{{ $errors->first() }}</div>@endif
+    {{ $slot }}
+</main>
+</body>
 </html>

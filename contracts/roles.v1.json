@@ -1,0 +1,9 @@
+{
+    "version": 1,
+    "roles": [
+        {"code": "admin", "name": "Admin", "permissions": ["access.manage", "reports.export", "reports.read", "users.delete", "users.read", "users.update"]},
+        {"code": "user", "name": "User", "permissions": []},
+        {"code": "role-1", "name": "Role 1", "permissions": ["reports.read"]},
+        {"code": "role-2", "name": "Role 2", "permissions": ["reports.export"]}
+    ]
+}
